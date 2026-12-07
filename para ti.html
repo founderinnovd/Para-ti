@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todo lo que mi corazón quisiera contarte — mi love</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crema: #F5EDE0;
+    --arena: #E8D5BE;
+    --naranja: #C4622D;
+    --terracota: #A0432A;
+    --texto: #2C1608;
+    --gris: #8C7060;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--crema);
+    color: var(--texto);
+    font-family: 'Crimson Pro', serif;
+    overflow-x: hidden;
+  }
+
+  /* TEXTURA PAPEL */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(196,98,45,0.04) 28px, rgba(196,98,45,0.04) 29px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* MANCHAS */
+  .mancha {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(70px);
+  }
+  .m1 { width:500px; height:500px; background:radial-gradient(circle,#C4622D,#E8924A); top:-100px; right:-100px; opacity:0.2; }
+  .m2 { width:380px; height:380px; background:radial-gradient(circle,#8B3A2A,#C4622D); bottom:80px; left:-120px; opacity:0.1; }
+
+  /* MARCO */
+  .marco {
+    position: fixed;
+    inset: 18px;
+    border: 1px solid rgba(160,120,80,0.25);
+    box-shadow: inset 0 0 60px rgba(160,120,80,0.08);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .marco::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(160,120,80,0.15);
+  }
+
+  .contenedor {
+    position: relative;
+    z-index: 1;
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* PORTADA */
+  .portada {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+    padding: 4rem 0;
+  }
+
+  .sello {
+    justify-self: end;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gris);
+    padding-top: 2rem;
+    opacity: 0;
+    animation: subir 1.2s ease-out 0.3s forwards;
+  }
+
+  .portada-centro { align-self: center; }
+
+  .dedicatoria {
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--naranja);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: subir 1.2s ease-out 0.5s forwards;
+  }
+
+  .titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--texto);
+    opacity: 0;
+    animation: subir 1.4s ease-out 0.7s forwards;
+  }
+  .titulo span {
+    font-style: italic;
+    color: var(--terracota);
+    display: block;
+    margin-left: 1.5rem;
+  }
+
+  .intro {
+    margin-top: 3rem;
+    font-size: 1.15rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--gris);
+    font-style: italic;
+    max-width: 420px;
+    opacity: 0;
+    animation: subir 1.4s ease-out 1s forwards;
+  }
+
+  .scroll-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    align-self: end;
+    padding-bottom: 2rem;
+    opacity: 0;
+    animation: subir 1.2s ease-out 1.5s forwards;
+  }
+  .scroll-hint span { font-size:0.7rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gris); }
+  .scroll-hint i { width:1px; height:50px; background:linear-gradient(to bottom, var(--naranja), transparent); display:block; animation: parpadear 2s ease-in-out infinite; }
+
+  @keyframes subir { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes parpadear { 0%,100%{opacity:0.4;} 50%{opacity:1;} }
+
+  /* SEPARADOR */
+  .sep { display:flex; align-items:center; gap:1.2rem; margin:2rem 0; }
+  .sep-l { flex:1; height:1px; background:var(--arena); }
+  .sep-o { font-size:0.7rem; color:var(--naranja); letter-spacing:0.4em; }
+
+  /* CARTA */
+  .carta { padding: 4rem 0 6rem; }
+
+  .intro-carta {
+    font-size: 1.05rem;
+    color: var(--gris);
+    font-style: italic;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  /* BLOQUES */
+  .bloque {
+    margin-bottom: 4rem;
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .bloque.vis { opacity:1; transform:translateY(0); }
+
+  .etiqueta {
+    font-size: 0.68rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--naranja);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .etiqueta::before { content:''; width:20px; height:1px; background:var(--naranja); flex-shrink:0; }
+
+  .v {
+    font-family:'Crimson Pro', serif;
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--texto);
+    display: block;
+    margin-bottom: 1.1rem;
+  }
+  .v.i { font-style:italic; color:var(--gris); }
+  .v.a { color:var(--terracota); font-style:italic; }
+  .v.s { font-size: clamp(0.95rem, 1.8vw, 1.05rem); color:var(--gris); font-style:italic; }
+
+  .cita-bloque {
+    background: var(--arena);
+    border-radius: 2px;
+    padding: 3rem 2.5rem;
+    margin: 4rem 0;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .cita-bloque.vis { opacity:1; transform:translateY(0); }
+  .cita-bloque::before {
+    content: '❝';
+    position: absolute;
+    top:-1rem; left:1.5rem;
+    font-size:6rem;
+    color:rgba(196,98,45,0.1);
+    font-family:'Playfair Display',serif;
+    line-height:1;
+  }
+  .cita-bloque p { font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(1.3rem,3vw,1.9rem); line-height:1.55; color:var(--texto); position:relative; z-index:1; }
+  .cita-pie { margin-top:1.2rem !important; font-family:'Crimson Pro',serif !important; font-size:0.78rem !important; letter-spacing:0.3em; text-transform:uppercase; color:var(--naranja) !important; font-style:normal !important; }
+
+  .firma {
+    padding: 4rem 0 6rem;
+    text-align: right;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+  .firma.vis { opacity:1; transform:translateY(0); }
+  .firma .ln { width:80px; height:1px; background:var(--naranja); margin-left:auto; margin-bottom:1.5rem; }
+  .firma .nm { font-family:'Playfair Display',serif; font-style:italic; font-size:1.5rem; color:var(--texto); display:block; }
+  .firma .sub { font-size:0.78rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gris); margin-top:0.5rem; display:block; }
+
+  .num { position:fixed; bottom:2rem; right:2rem; font-size:0.7rem; letter-spacing:0.3em; color:var(--arena); z-index:10; writing-mode:vertical-rl; }
+</style>
+</head>
+<body>
+
+<div class="marco"></div>
+<div class="mancha m1"></div>
+<div class="mancha m2"></div>
+<p class="num">PARA KAREN</p>
+
+<div class="contenedor">
+
+  <!-- PORTADA -->
+  <section class="portada">
+    <p class="sello">Para ti, Karenshita</p>
+
+    <div class="portada-centro">
+      <p class="dedicatoria">Una pequeña historia escrita para ti</p>
+      <h1 class="titulo">
+        Todo lo que
+        <span>mi corazón</span>
+        quisiera contarte.
+      </h1>
+      <p class="intro">
+        Hay sentimientos que no siempre<br>
+        encuentran su lugar en una conversación.<br>
+        Por eso, esta vez decidí escribirlos.
+      </p>
+    </div>
+
+    <div class="scroll-hint">
+      <span>leer más</span>
+      <i></i>
+    </div>
+  </section>
+
+  <!-- CARTA -->
+  <article class="carta">
+
+    <div class="sep"><div class="sep-l"></div><span class="sep-o">✦</span><div class="sep-l"></div></div>
+
+    <!-- PARTE I -->
+    <div class="bloque" data-ob>
+      <div class="etiqueta">— I — Antes de comenzar...</div>
+      <span class="v">Si estás leyendo esto, quiero que sepas que cada palabra que encontrarás aquí fue escrita pensando en ti.</span>
+      <span class="v">Quizás te preguntes por qué hice todo esto, por qué preparé una carta, unas flores y hasta este pequeño rincón digital.</span>
+      <span class="v">La respuesta es sencilla: <em>porque quería regalarte algo diferente.</em></span>
+      <span class="v">No quería que recibieras solamente un ramo de flores que, con el paso de los días, terminará guardando.</span>
+      <span class="v">Quería acompañarlo con algo que pudiera permanecer contigo.</span>
+      <span class="v">Por eso estás aquí, leyendo estas palabras.</span>
+      <span class="v i">No sé exactamente qué estarás pensando mientras avanzas por cada párrafo, pero espero que encuentres un poquito de todo lo que quisiera expresarte.</span>
+      <span class="v">A veces, las palabras que más sentimos son precisamente las que más nos cuesta pronunciar.</span>
+      <span class="v">Y quizás esta sea mi manera de decirte algunas de ellas.</span>
+      <span class="v">No pretendo escribir la carta más perfecta del mundo.</span>
+      <span class="v a">Solamente quiero que sea sincera.</span>
+      <span class="v">Porque detrás de cada palabra existe alguien que decidió tomarse un momento para escribirte.</span>
+      <span class="v i">Y ese alguien soy yo.</span>
+    </div>
+
+    <!-- PARTE II -->
+    <div class="bloque" data-ob>
+      <div class="etiqueta">— II — Lo especial que eres para mí</div>
+      <span class="v">Hay personas que llegan a nuestra vida y terminan ocupando un espacio que jamás imaginamos.</span>
+      <span class="v">Personas que, sin proponérselo, comienzan a formar parte de nuestros pensamientos.</span>
+      <span class="v a">Tú eres una de esas personas.</span>
+      <span class="v">Quizás no siempre encuentres motivos para sentirte especial, pero quiero recordarte que tienes una manera única de ser.</span>
+      <span class="v">No necesitas hacer cosas extraordinarias para tener valor.</span>
+      <span class="v">No necesitas demostrarle constantemente nada a nadie.</span>
+      <span class="v i">Tu esencia, tu personalidad y esa manera tan tuya de existir son suficientes para hacerte alguien especial.</span>
+      <span class="v">Me gusta saber que entre tantas personas tuve la oportunidad de conocerte.</span>
+      <span class="v">Me gusta que exista una historia en la que nuestros caminos coincidieron.</span>
+      <span class="v">Y aunque la vida no siempre sea como la imaginamos, hay encuentros que merecen ser apreciados.</span>
+      <span class="v a">El tuyo es uno de ellos.</span>
+      <span class="v">Si alguna vez dudas de lo importante que puedes llegar a ser para alguien, quisiera que recuerdes estas palabras.</span>
+      <span class="v">Porque para mí no eres simplemente una persona más.</span>
+      <span class="v i">Eres alguien a quien tengo un cariño muy especial.</span>
+    </div>
+
+    <!-- CITA -->
+    <div class="cita-bloque" data-ob>
+      <p>No necesitas hacer cosas extraordinarias<br>
+      para tener valor.</p>
+      <p class="cita-pie">— Porque haci, tal como eres, ya es suficiente —</p>
+    </div>
+
+    <!-- PARTE III -->
+    <div class="bloque" data-ob>
+      <div class="etiqueta">— III — Las pequeñas cosas que tienen un gran significado</div>
+      <span class="v">A veces pensamos que los momentos importantes necesitan ser enormes.</span>
+      <span class="v">Pero yo creo que también existen pequeños instantes capaces de quedarse guardados durante mucho tiempo.</span>
+      <span class="v i">Una conversación inesperada.</span>
+      <span class="v i">Una sonrisa.</span>
+      <span class="v i">Una mirada.</span>
+      <span class="v i">Un mensaje que llega justo cuando menos lo esperabas.</span>
+      <span class="v i">Una palabra bonita que cambia el rumbo de un día cualquiera.</span>
+      <span class="v">Son detalles que quizás parecen insignificantes desde afuera, pero que pueden significar muchísimo para quien los vive.</span>
+      <span class="v">Y es que no siempre necesitamos grandes acontecimientos para construir recuerdos bonitos.</span>
+      <span class="v">A veces basta con compartir un momento con alguien especial.</span>
+      <span class="v a">Por eso quiero aprender a valorar esas pequeñas cosas.</span>
+      <span class="v">Porque los recuerdos no siempre se construyen con fotografías o celebraciones.</span>
+      <span class="v">También se construyen con sentimientos.</span>
+      <span class="v">Con palabras.</span>
+      <span class="v">Con momentos sencillos.</span>
+      <span class="v">Y con esas pequeñas historias que solamente nosotros sabemos lo que significan.</span>
+      <span class="v i">Si alguna vez recuerdas alguno de nuestros momentos, espero que puedas hacerlo con una sonrisa.</span>
+    </div>
+
+    <!-- PARTE IV -->
+    <div class="bloque" data-ob>
+      <div class="etiqueta">— IV — Si pudieras verte a través de mis ojos</div>
+      <span class="v">Me gustaría que por un instante pudieras verte desde otra perspectiva.</span>
+      <span class="v">Que dejaras de lado todas esas dudas que algunas veces pueden aparecer en tu mente.</span>
+      <span class="v">Que pudieras reconocer lo valiosa que eres sin necesitar que alguien te lo recuerde.</span>
+      <span class="v a">Quisiera que supieras que no tienes que ser perfecta para merecer cosas bonitas.</span>
+      <span class="v">Que puedes equivocarte, aprender, cambiar y seguir siendo una persona maravillosa.</span>
+      <span class="v">Que tienes derecho a tener días buenos y días difíciles.</span>
+      <span class="v">Que no necesitas esconder tu manera de sentir.</span>
+      <span class="v">Y que nunca deberías pensar que debes convertirte en alguien diferente para merecer cariño.</span>
+      <span class="v i">Me gusta la idea de que puedas ser tú misma.</span>
+      <span class="v i">Sin presiones.</span>
+      <span class="v i">Sin aparentar.</span>
+      <span class="v i">Sin sentir que tienes que cumplir las expectativas de todo el mundo.</span>
+      <span class="v">Porque lo bonito de conocer a alguien también está en descubrir sus diferentes versiones.</span>
+      <span class="v">La que sonríe.</span>
+      <span class="v">La que se preocupa.</span>
+      <span class="v">La que sueña.</span>
+      <span class="v">La que se esfuerza.</span>
+      <span class="v">Y hasta aquella que simplemente necesita un momento de tranquilidad.</span>
+      <span class="v a">Ojalá siempre encuentres motivos para sentirte orgullosa de la persona que eres.</span>
+    </div>
+
+    <!-- PARTE V -->
+    <div class="bloque" data-ob>
+      <div class="etiqueta">— V — Las palabras que a veces no sé decirte</div>
+      <span class="v">Hay sentimientos que no siempre consigo expresar de la manera correcta.</span>
+      <span class="v">A veces quisiera encontrar las palabras exactas, pero terminan saliendo otras completamente diferentes.</span>
+      <span class="v">Y quizás por eso decidí escribirte.</span>
+      <span class="v i">Porque aquí puedo detenerme un momento y ordenar todo aquello que quisiera contarte.</span>
+      <span class="v">Quiero que sepas que te aprecio.</span>
+      <span class="v">Que valoro los momentos compartidos.</span>
+      <span class="v">Que agradezco las veces que coincidimos.</span>
+      <span class="v">Y que no considero insignificante ninguna de esas pequeñas experiencias que forman parte de nuestra historia.</span>
+      <span class="v a">No todo tiene que ser perfecto para tener significado.</span>
+      <span class="v">Tampoco todas las historias necesitan parecerse a las de otras personas.</span>
+      <span class="v">Cada una tiene su propio camino.</span>
+      <span class="v">Sus propias dificultades.</span>
+      <span class="v">Sus propias alegrías.</span>
+      <span class="v">Y sus propias maneras de crecer.</span>
+      <span class="v i">Lo importante es que nunca olvidemos tratarnos con sinceridad, respeto y cariño.</span>
+      <span class="v">Porque las palabras bonitas tienen mucho valor, pero las acciones también cuentan.</span>
+      <span class="v a">Y si algo quisiera ofrecerte es precisamente eso: un cariño que se demuestre también en los pequeños detalles.</span>
+    </div>
+
+    <!-- CITA -->
+    <div class="cita-bloque" data-ob>
+      <p>Las palabras bonitas tienen mucho valor,<br>
+      pero las acciones también cuentan.</p>
+      <p class="cita-pie">— El cariño también se demuestra —</p>
+    </div>
+
+    <!-- PARTE VI -->
+    <div class="bloque" data-ob>
+      <div class="etiqueta">— VI — Si pudiera regalarte algo más que flores</div>
+      <span class="v">Si pudiera regalarte algo que no quedaran olvidadas, te regalaría tranquilidad.</span>
+      <span class="v i">Esa tranquilidad que aparece cuando sabes que puedes ser tú misma.</span>
+      <span class="v">Te regalaría días llenos de motivos para sonreír.</span>
+      <span class="v">Momentos que quisieras repetir.</span>
+      <span class="v">Sueños que poco a poco se conviertan en realidad.</span>
+      <span class="v">Personas que sepan valorar tu presencia.</span>
+      <span class="v">Y oportunidades que te permitan descubrir todo lo que eres capaz de conseguir.</span>
+      <span class="v a">Te regalaría confianza para continuar cuando las cosas no salgan como esperabas.</span>
+      <span class="v">Paciencia para comprender que cada persona tiene su propio tiempo.</span>
+      <span class="v">Y mucha felicidad para que nunca olvides que también mereces disfrutar de las cosas bonitas de la vida.</span>
+      <span class="v i">Pero como no puedo envolver todos esos deseos en un papel, decidí entregarte estas palabras.</span>
+      <span class="v i">Y acompañarlas con unas flores.</span>
+      <span class="v">Quizás no sea un regalo extraordinario.</span>
+      <span class="v a">Pero tiene algo que considero importante: fue preparado pensando en ti.</span>
+    </div>
+
+    <!-- PARTE VII -->
+    <div class="bloque" data-ob>
+      <div class="etiqueta">— VII — Los momentos que todavía podemos escribir</div>
+      <span class="v">No conozco todas las páginas que nos esperan.</span>
+      <span class="v">No sé qué situaciones aparecerán mañana ni cómo cambiarán las circunstancias con el paso del tiempo.</span>
+      <span class="v a">Pero sí sé que cada momento merece ser vivido con sinceridad.</span>
+      <span class="v">Me gustaría que sigamos construyendo recuerdos bonitos.</span>
+      <span class="v">Que podamos compartir conversaciones sin mirar el reloj.</span>
+      <span class="v">Que existan días en los que una simple salida termine convirtiéndose en una anécdota para recordar.</span>
+      <span class="v">Que podamos reírnos de cosas pequeñas.</span>
+      <span class="v">Que aprendamos de nuestros errores.</span>
+      <span class="v">Y que nunca perdamos la capacidad de valorar los detalles.</span>
+      <span class="v i">No quiero que estas palabras sean una promesa imposible.</span>
+      <span class="v i">Prefiero que sean un deseo sincero.</span>
+      <span class="v">Porque el futuro no se conoce escribiendo frases bonitas.</span>
+      <span class="v">Se construye con decisiones, paciencia, respeto y acciones.</span>
+      <span class="v a">Y si hay algo que deseo es que, independientemente de lo que nos depare la vida, podamos recordar esta etapa con cariño.</span>
+    </div>
+
+    <!-- PARTE VIII -->
+    <div class="bloque" data-ob>
+      <div class="etiqueta">— VIII — Quiero que nunca olvides esto</div>
+      <span class="v">Nunca olvides que eres mucho más que los días difíciles que puedas atravesar.</span>
+      <span class="v">Mucho más que tus errores.</span>
+      <span class="v">Mucho más que las opiniones de otras personas.</span>
+      <span class="v a">No permitas que un mal momento te haga olvidar todas las cosas buenas que existen en ti.</span>
+      <span class="v">Sigue aprendiendo.</span>
+      <span class="v">Sigue descubriendo.</span>
+      <span class="v">Sigue persiguiendo aquello que te hace feliz.</span>
+      <span class="v">No tengas miedo de crecer ni de cambiar de opinión.</span>
+      <span class="v">No dejes tus sueños guardados solamente porque todavía no sabes cómo alcanzarlos.</span>
+      <span class="v i">Y cuando las cosas no salgan como esperabas, recuerda que siempre puedes volver a intentarlo.</span>
+      <span class="v">Deseo que tengas motivos para sentirte orgullosa de ti misma.</span>
+      <span class="v">Que encuentres personas que te impulsen a crecer.</span>
+      <span class="v">Que nunca te falten oportunidades para descubrir nuevos caminos.</span>
+      <span class="v a">Y que la vida te sorprenda con momentos mucho más bonitos de los que alguna vez imaginaste.</span>
+      <span class="v i">Te mereces vivir experiencias que te hagan feliz.</span>
+    </div>
+
+    <!-- PARTE IX -->
+    <div class="bloque" data-ob>
+      <div class="etiqueta">— IX — Un detalle pequeño, un sentimiento enorme</div>
+      <span class="v">Quizás cuando recibiste las flores pensaste que solamente eran un regalo.</span>
+      <span class="v">Pero detrás de ellas existe una intención mucho más bonita.</span>
+      <span class="v i">Quería sorprenderte.</span>
+      <span class="v i">Quería dedicarte un momento.</span>
+      <span class="v i">Quería que tuvieras algo que no esperabas.</span>
+      <span class="v">Y quería que, al leer esta carta, pudieras comprender que no todo lo importante necesita tener un precio elevado.</span>
+      <span class="v a">A veces el verdadero valor está en el tiempo que alguien dedica a preparar algo.</span>
+      <span class="v">En pensar qué escribir.</span>
+      <span class="v">En imaginar tu reacción.</span>
+      <span class="v">En buscar la manera de convertir un día normal en un recuerdo especial.</span>
+      <span class="v i">Por eso preparé este pequeño detalle.</span>
+      <span class="v">Porque hay sentimientos que merecen expresarse de distintas maneras.</span>
+      <span class="v">Unas flores pueden transmitir cariño.</span>
+      <span class="v">Una carta puede guardar palabras.</span>
+      <span class="v">Y un pequeño código QR puede llevarte hasta un lugar lleno de pensamientos que quería compartir contigo.</span>
+      <span class="v a">Cada parte tiene un propósito.</span>
+      <span class="v a">Y todas juntas forman este regalo.</span>
+    </div>
+
+    <!-- CITA -->
+    <div class="cita-bloque" data-ob>
+      <p>No todo lo importante<br>
+      necesita tener un precio elevado.</p>
+      <p class="cita-pie">— Hecho con tiempo y con cariño —</p>
+    </div>
+
+    <!-- PARTE X -->
+    <div class="bloque" data-ob>
+      <div class="etiqueta">— X — Una última cosa...</div>
+      <span class="v">Si llegaste hasta aquí, quiero agradecerte por dedicar unos minutos a leer todo esto.</span>
+      <span class="v">Quizás no todas las palabras sean suficientes para explicar lo que siento.</span>
+      <span class="v">Quizás algunas cosas nunca consiga expresarlas exactamente como quisiera.</span>
+      <span class="v i">Pero espero que hayas podido encontrar sinceridad entre cada párrafo.</span>
+      <span class="v">No escribí esto esperando una respuesta determinada.</span>
+      <span class="v">Tampoco para que sientas que tienes que decir algo especial.</span>
+      <span class="v a">Solamente quería regalarte un recuerdo diferente.</span>
+      <span class="v">Quería que tuvieras algo que pudieras volver a leer cuando quisieras.</span>
+      <span class="v">Algo que no dependiera de una fecha especial.</span>
+      <span class="v">Algo que te recordara que un día alguien decidió escribir muchas palabras solamente para ti.</span>
+      <span class="v i">Y si algún día vuelves a encontrar esta carta entre tus recuerdos, espero que recuerdes este pequeño detalle con cariño.</span>
+      <span class="v">Gracias por ser parte de mis momentos.</span>
+      <span class="v">Gracias por las experiencias compartidas.</span>
+      <span class="v">Gracias por cada sonrisa y cada instante que, de una u otra manera, forman parte de nuestra historia.</span>
+      <span class="v a">Y recuerda algo: las flores fueron para alegrarte el día, pero estas palabras fueron para quedarse un poquito más.</span>
+    </div>
+
+    <div class="sep"><div class="sep-l"></div><span class="sep-o">✦</span><div class="sep-l"></div></div>
+
+    <!-- FIRMA -->
+    <div class="firma" data-ob>
+      <div class="ln"></div>
+      <span class="nm">Con mucho cariño, para ti.</span>
+      <span class="sub">Nunca dejes de encontrar razones para sonreír.</span>
+      <span class="nm" style="margin-top:1.5rem;">att: Yeiser</span>
+      <span class="sub">Fin de esta pequeña carta, pero no de todos los recuerdos que todavía podemos construir.</span>
+    </div>
+
+  </article>
+</div>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('[data-ob]').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
